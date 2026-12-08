@@ -16,6 +16,7 @@ import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
 import { Route as AuthenticatedEscreverRouteImport } from './routes/_authenticated/escrever'
 import { Route as AuthenticatedFavoritosRouteImport } from './routes/_authenticated/favoritos'
@@ -59,6 +60,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
   id: '/conta',
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/categorias': typeof CategoriasRoute
   '/comunidade': typeof ComunidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/conta': typeof AuthenticatedContaRoute
   '/escrever': typeof AuthenticatedEscreverRoute
   '/favoritos': typeof AuthenticatedFavoritosRoute
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/categorias': typeof CategoriasRoute
   '/comunidade': typeof ComunidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/conta': typeof AuthenticatedContaRoute
   '/escrever': typeof AuthenticatedEscreverRoute
   '/favoritos': typeof AuthenticatedFavoritosRoute
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/categorias': typeof CategoriasRoute
   '/comunidade': typeof ComunidadeRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/conta': typeof AuthenticatedContaRoute
   '/_authenticated/escrever': typeof AuthenticatedEscreverRoute
   '/_authenticated/favoritos': typeof AuthenticatedFavoritosRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/comunidade'
     | '/reset-password'
+    | '/admin'
     | '/conta'
     | '/escrever'
     | '/favoritos'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/comunidade'
     | '/reset-password'
+    | '/admin'
     | '/conta'
     | '/escrever'
     | '/favoritos'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/categorias'
     | '/comunidade'
     | '/reset-password'
+    | '/_authenticated/admin'
     | '/_authenticated/conta'
     | '/_authenticated/escrever'
     | '/_authenticated/favoritos'
@@ -281,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/conta': {
       id: '/_authenticated/conta'
       path: '/conta'
@@ -348,6 +367,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedContaRoute: typeof AuthenticatedContaRoute
   AuthenticatedEscreverRoute: typeof AuthenticatedEscreverRoute
   AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
@@ -356,6 +376,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedContaRoute: AuthenticatedContaRoute,
   AuthenticatedEscreverRoute: AuthenticatedEscreverRoute,
   AuthenticatedFavoritosRoute: AuthenticatedFavoritosRoute,
