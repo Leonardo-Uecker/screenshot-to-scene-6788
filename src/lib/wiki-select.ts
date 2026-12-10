@@ -30,12 +30,13 @@ export type ArticleCardData = {
   author: AuthorRef | null;
 };
 
+type RichAttrs = Record<string, string | number | boolean | null>;
 export type RichNode = {
   type: string;
-  attrs?: Record<string, unknown>;
+  attrs?: RichAttrs;
   content?: RichNode[];
   text?: string;
-  marks?: { type: string; attrs?: Record<string, unknown> }[];
+  marks?: { type: string; attrs?: RichAttrs }[];
 };
 
 export type ArticleFull = Omit<ArticleCardData, "author"> & {

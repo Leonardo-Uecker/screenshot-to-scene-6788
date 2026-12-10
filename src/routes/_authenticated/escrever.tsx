@@ -130,7 +130,7 @@ function EditorForm({ article, userId }: { article: ArticleFull | null; userId: 
         category_id: categoryId,
         reliability,
         cover_url: cover,
-        content: content as unknown as Json,
+        content: content as unknown as NonNullable<Json>,
         sources: sources.trim(),
         has_spoiler: spoiler,
         status,

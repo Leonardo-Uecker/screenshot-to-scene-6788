@@ -45,7 +45,10 @@ function useToggle(table: "likes" | "favorites", articleId: string, initialCount
   const active = !!user && mine.data === true;
 
   const toggle = async () => {
-    if (!user) return prompt();
+    if (!user) {
+      prompt();
+      return;
+    }
     if (busy || mine.isLoading) return;
     setBusy(true);
     const next = !active;
@@ -125,7 +128,10 @@ export function ReportButton({ target, compact }: { target: { article_id: string
     <Dialog
       open={open}
       onOpenChange={(o) => {
-        if (o && !user) return prompt();
+        if (o && !user) {
+          prompt();
+          return;
+        }
         setOpen(o);
       }}
     >

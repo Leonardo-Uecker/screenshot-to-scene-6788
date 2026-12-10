@@ -22,9 +22,9 @@ export function RichEditor({ initial, onChange, userId }: { initial: RichNode; o
       Image,
     ],
     content: initial,
-    immediateRender: false,
+    immediatelyRender: false,
     editorProps: { attributes: { "aria-label": t("editor.content"), role: "textbox", "aria-multiline": "true" } },
-    onUpdate: ({ editor: e }) => onChange(e.getJSON() as RichNode),
+    onUpdate: ({ editor: e }) => onChange(e.getJSON() as unknown as RichNode),
   });
 
   if (!editor) return <div className="min-h-72 rounded-xl border bg-card" />;
