@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorBlock, LoadingBlock, PageShell, PageTitle, ReliabilityBadge, StatusBadge } from "@/components/wiki";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDate } from "@/lib/format";
+import { formatDate, imageSrc } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { CARD_SELECT, type ArticleCardData } from "@/lib/wiki-select";
 
@@ -76,7 +76,7 @@ function MyArticlesPage() {
         <ul className="space-y-3">
           {list.data!.map((a) => (
             <li key={a.id} className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
-              <img src={a.cover_url ?? a.category?.image_url ?? ""} alt="" loading="lazy" className="aspect-video w-full rounded-lg bg-muted object-cover sm:w-40" />
+              <img src={imageSrc(a.cover_url ?? a.category?.image_url) ?? ""} alt="" loading="lazy" className="aspect-video w-full rounded-lg bg-muted object-cover sm:w-40" />
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge status={a.status} />

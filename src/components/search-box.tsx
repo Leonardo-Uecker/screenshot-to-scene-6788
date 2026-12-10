@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { pick, useI18n } from "@/lib/i18n";
+import { imageSrc } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { searchQuery } from "@/lib/wiki-queries";
 
@@ -95,7 +96,7 @@ export function SearchBox({ large, onNavigate, className }: { large?: boolean; o
                     }}
                     className="flex items-center gap-3 px-4 py-2.5 hover:bg-accent"
                   >
-                    <img src={a.cover_url ?? a.category?.image_url ?? ""} alt="" loading="lazy" className="h-10 w-16 shrink-0 rounded-md bg-muted object-cover" />
+                    <img src={imageSrc(a.cover_url ?? a.category?.image_url) ?? ""} alt="" loading="lazy" className="h-10 w-16 shrink-0 rounded-md bg-muted object-cover" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium">{a.title}</span>
                       {a.category ? <span className="block truncate text-xs text-muted-foreground">{pick(lang, a.category.name_pt, a.category.name_en)}</span> : null}

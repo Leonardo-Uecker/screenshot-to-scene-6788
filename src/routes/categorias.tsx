@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageShell, PageTitle } from "@/components/wiki";
+import { imageSrc } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { getCategories } from "@/lib/wiki.functions";
 
@@ -32,7 +33,7 @@ function CategoriesPage() {
               className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/60"
             >
               <span className="relative block aspect-[16/8] overflow-hidden bg-muted">
-                {c.image_url ? <img src={c.image_url} alt="" loading="lazy" decoding="async" className="size-full object-cover transition duration-500 group-hover:scale-105" /> : null}
+                {imageSrc(c.image_url) ? <img src={imageSrc(c.image_url)!} alt="" loading="lazy" decoding="async" className="size-full object-cover transition duration-500 group-hover:scale-105" /> : null}
                 <span className="absolute inset-x-0 bottom-0 h-2/3 scrim-bottom" />
               </span>
               <span className="flex flex-1 flex-col gap-1 p-5">

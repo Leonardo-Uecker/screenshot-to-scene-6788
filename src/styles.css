@@ -133,7 +133,7 @@
   background-image: linear-gradient(to top, var(--background) 4%, color-mix(in oklab, var(--background) 70%, transparent) 45%, transparent 100%);
 }
 @utility scrim-full {
-  background-image: linear-gradient(to top, var(--background) 0%, color-mix(in oklab, var(--background) 55%, transparent) 55%, color-mix(in oklab, var(--background) 35%, transparent) 100%);
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--background) 10%, transparent) 0%, color-mix(in oklab, var(--background) 15%, transparent) 55%, color-mix(in oklab, var(--background) 8%, transparent) 100%);
 }
 
 @layer base {

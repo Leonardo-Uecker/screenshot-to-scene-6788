@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArticleGrid, EmptyState, PageShell } from "@/components/wiki";
+import { imageSrc } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { getCategoryPage } from "@/lib/wiki.functions";
 import type { Reliability } from "@/lib/wiki-select";
@@ -61,7 +62,7 @@ function CategoryPage() {
   return (
     <main className="flex-1">
       <section className="relative isolate overflow-hidden border-b">
-        {c.image_url ? <img src={c.image_url} alt="" className="absolute inset-0 -z-10 size-full object-cover" /> : null}
+        {imageSrc(c.image_url) ? <img src={imageSrc(c.image_url)!} alt="" className="absolute inset-0 -z-10 size-full object-cover" /> : null}
         <div className="absolute inset-0 -z-10 scrim-full" />
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pt-32 lg:px-8">
           <Link to="/categorias" className="text-xs font-semibold uppercase tracking-widest text-primary hover:underline">

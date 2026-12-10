@@ -1,6 +1,6 @@
 import { createElement, type ReactNode } from "react";
 
-import { safeUrl, slugify } from "@/lib/format";
+import { imageSrc, safeUrl, slugify } from "@/lib/format";
 import type { RichNode } from "@/lib/wiki-select";
 
 // Article bodies are stored as a structured document and rendered node by node,
@@ -82,7 +82,7 @@ export function RichContent({ doc }: { doc: RichNode | null | undefined }) {
       case "hardBreak":
         return <br key={key} />;
       case "image": {
-        const src = safeUrl(node.attrs?.["src"]);
+        const src = imageSrc(node.attrs?.["src"]);
         if (!src) return null;
         const alt = typeof node.attrs?.["alt"] === "string" ? (node.attrs["alt"] as string) : "";
         return <img key={key} src={src} alt={alt} loading="lazy" decoding="async" />;

@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ArticleGrid, AuthorName, EmptyState, LoadingBlock, PageShell, ReliabilityBadge, SectionHeading, SpoilerBadge, StatusBadge, UserAvatar } from "@/components/wiki";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { formatDate, safeUrl } from "@/lib/format";
+import { formatDate, imageSrc, safeUrl } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { getArticle } from "@/lib/wiki.functions";
 import { FULL_SELECT, type ArticleCardData, type ArticleFull } from "@/lib/wiki-select";
@@ -88,7 +88,7 @@ function ArticleView({ article, related }: { article: ArticleFull; related: Arti
   const headings = useMemo(() => extractHeadings(article.content), [article.content]);
   const images = useMemo(() => [...(article.images ?? [])].sort((a, b) => a.sort_order - b.sort_order), [article.images]);
   const sources = article.sources.split("\n").map((s) => s.trim()).filter(Boolean);
-  const cover = article.cover_url ?? article.category?.image_url ?? null;
+  const cover = imageSrc(article.cover_url ?? article.category?.image_url ?? null);
   const isPublic = article.status === "published";
   const canEdit = !!user && (user.id === article.author_id || isAdmin);
 
@@ -168,7 +168,7 @@ function ArticleView({ article, related }: { article: ArticleFull; related: Arti
                 {images.map((img) => (
                   <li key={img.id}>
                     <button onClick={() => setZoom({ url: img.url, caption: img.caption })} className="group block w-full overflow-hidden rounded-lg border" aria-label={img.caption || t("art.gallery")}>
-                      <img src={img.url} alt={img.caption} loading="lazy" decoding="async" className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105" />
+                      <img src={imageSrc(img.url) ?? img.url} alt={img.caption} loading="lazy" decoding="async" className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105" />
                     </button>
                   </li>
                 ))}
@@ -237,7 +237,7 @@ function ArticleView({ article, related }: { article: ArticleFull; related: Arti
       <Dialog open={!!zoom} onOpenChange={(o) => !o && setZoom(null)}>
         <DialogContent className="max-w-5xl p-2">
           <DialogTitle className="sr-only">{zoom?.caption || t("art.gallery")}</DialogTitle>
-          {zoom ? <img src={zoom.url} alt={zoom.caption} className="max-h-[80vh] w-full rounded-md object-contain" /> : null}
+          {zoom ? <img src={imageSrc(zoom.url) ?? zoom.url} alt={zoom.caption} className="max-h-[80vh] w-full rounded-md object-contain" /> : null}
           {zoom?.caption ? <p className="px-2 pb-2 text-sm text-muted-foreground">{zoom.caption}</p> : null}
         </DialogContent>
       </Dialog>

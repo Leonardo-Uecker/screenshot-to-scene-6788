@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { EmptyState, ErrorBlock, LoadingBlock, PageShell, PageTitle, ReliabilityBadge, StatusBadge, UserAvatar } from "@/components/wiki";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { formatDate, slugify } from "@/lib/format";
+import { formatDate, imageSrc, slugify } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { CARD_SELECT, type ArticleCardData, type ArticleStatus, type Category } from "@/lib/wiki-select";
 
@@ -584,7 +584,7 @@ function CategoriesTab() {
             <ul className="space-y-3">
               {rows.map((c) => (
                 <li key={c.id} className="flex items-center gap-4 rounded-xl border bg-card p-3">
-                  {c.image_url ? <img src={c.image_url} alt="" loading="lazy" className="hidden aspect-video w-28 rounded-md object-cover sm:block" /> : null}
+                  {imageSrc(c.image_url) ? <img src={imageSrc(c.image_url)!} alt="" loading="lazy" className="hidden aspect-video w-28 rounded-md object-cover sm:block" /> : null}
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">
                       {c.sort_order}. {pick(lang, c.name_pt, c.name_en)}

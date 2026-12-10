@@ -5,6 +5,7 @@ import heroImage from "@/assets/hero.jpg.asset.json";
 import { SearchBox } from "@/components/search-box";
 import { Button } from "@/components/ui/button";
 import { ArticleGrid, EmptyState, SectionHeading } from "@/components/wiki";
+import { imageSrc } from "@/lib/format";
 import { pick, useI18n } from "@/lib/i18n";
 import { getCategories, getHome } from "@/lib/wiki.functions";
 
@@ -40,7 +41,7 @@ function Index() {
   return (
     <main className="flex-1">
       <section className="relative isolate overflow-hidden">
-        <img src={heroImage.url} alt="" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src={imageSrc(heroImage.url) ?? heroImage.url} alt="" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 scrim-full" />
         <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border bg-background/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur">
@@ -85,7 +86,7 @@ function Index() {
                   params={{ slug: c.slug }}
                   className="group relative flex h-36 items-end overflow-hidden rounded-xl border p-4 transition duration-300 hover:-translate-y-1 hover:border-primary/60"
                 >
-                  {c.image_url ? <img src={c.image_url} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-110" /> : null}
+                  {imageSrc(c.image_url) ? <img src={imageSrc(c.image_url)!} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-110" /> : null}
                   <span className="absolute inset-0 scrim-full" />
                   <span className="relative">
                     <span className="block font-semibold leading-tight">{pick(lang, c.name_pt, c.name_en)}</span>

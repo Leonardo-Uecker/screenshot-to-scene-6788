@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BadgeCheck, CircleHelp, Heart, Lightbulb, MessageCircle, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { formatDate } from "@/lib/format";
+import { formatDate, imageSrc } from "@/lib/format";
 import { pick, useI18n, type TKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { ArticleCardData, ArticleStatus, AuthorRef, Reliability } from "@/lib/wiki-select";
@@ -70,7 +70,7 @@ export function AuthorName({ author }: { author: AuthorRef | null }) {
 
 export function ArticleCard({ article, showStatus }: { article: ArticleCardData; showStatus?: boolean }) {
   const { lang } = useI18n();
-  const image = article.cover_url ?? article.category?.image_url ?? null;
+  const image = imageSrc(article.cover_url ?? article.category?.image_url ?? null);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/50">
       <Link to="/artigo/$slug" params={{ slug: article.slug }} className="relative block aspect-video overflow-hidden bg-muted" aria-label={article.title}>
